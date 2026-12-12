@@ -1,0 +1,171 @@
+[debug] [2026-12-02T04:52:11.709Z] ----------------------------------------------------------------------
+[debug] [2026-12-02T04:52:11.716Z] Command:       C:\Users\HP\OneDrive\Desktop\proyekt2\.node20\node-v20.19.5-win-x64\node.exe C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules --project bilim-oquv-sayti
+[debug] [2026-12-02T04:52:11.717Z] CLI Version:   15.35.0
+[debug] [2026-12-02T04:52:11.717Z] Platform:      win32
+[debug] [2026-12-02T04:52:11.718Z] Node Version:  v20.19.5
+[debug] [2026-12-02T04:52:11.718Z] Detected Agent: github_copilot_vscode_agent
+[debug] [2026-12-02T04:52:11.718Z] Time:          Wed Dec 02 2026 09:52:11 GMT+0500 (Узбекистан, стандартное время)
+[debug] [2026-12-02T04:52:11.719Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-02T04:52:58.761Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T04:52:58.762Z] > authorizing via signed-in user (islom28072009@gmail.com)
+[debug] [2026-12-02T04:52:58.762Z] [iam] checking project bilim-oquv-sayti for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-12-02T04:52:58.766Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:52:58.767Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:52:58.771Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions [none]
+[debug] [2026-12-02T04:52:58.772Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions  x-goog-user-project=bilim-oquv-sayti
+[debug] [2026-12-02T04:52:58.772Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-12-02T04:53:00.109Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions 200
+[debug] [2026-12-02T04:53:00.110Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'bilim-oquv-sayti'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-02T04:53:00.122Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:53:00.122Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:53:00.123Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com [none]
+[debug] [2026-12-02T04:53:00.123Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com  x-goog-user-project=bilim-oquv-sayti
+[debug] [2026-12-02T04:53:00.966Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com 200
+[debug] [2026-12-02T04:53:00.966Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com [omitted]
+[info] +  firestore: required API firestore.googleapis.com is enabled 
+[debug] [2026-12-02T04:53:01.067Z] Error: EPERM: operation not permitted, open 'C:\Users\HP\.config\configstore\firebase-tools.json.69210492'
+    at Object.openSync (node:fs:574:18)
+    at Function.writeFileSync [as sync] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\write-file-atomic\index.js:205:13)
+    at set all [as all] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:61:20)
+    at Configstore.set (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:91:12)
+    at cacheEnabledAPI (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:142:31)
+    at check (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:39:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ensure (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:111:23)
+    at async default_1 (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\firestore\prepare.js:93:5)
+    at async chain (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\index.js:119:9)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-12-02T04:53:01.460Z] Error: EPERM: operation not permitted, open 'C:\Users\HP\.config\configstore\firebase-tools.json.3541474656'
+    at Object.openSync (node:fs:574:18)
+    at Function.writeFileSync [as sync] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\write-file-atomic\index.js:205:13)
+    at set all [as all] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:61:20)
+    at Configstore.delete (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:101:12)
+    at process.<anonymous> (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\cli.js:95:45)
+    at process.emit (node:events:536:35)
+    at process.exit (node:internal/process/per_thread:184:15)
+    at Timeout._onTimeout (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\errorOut.js:20:17)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-12-02T04:53:27.660Z] ----------------------------------------------------------------------
+[debug] [2026-12-02T04:53:27.670Z] Command:       C:\Users\HP\OneDrive\Desktop\proyekt2\.node20\node-v20.19.5-win-x64\node.exe C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules --project bilim-oquv-sayti --debug
+[debug] [2026-12-02T04:53:27.672Z] CLI Version:   15.35.0
+[debug] [2026-12-02T04:53:27.672Z] Platform:      win32
+[debug] [2026-12-02T04:53:27.672Z] Node Version:  v20.19.5
+[debug] [2026-12-02T04:53:27.673Z] Detected Agent: github_copilot_vscode_agent
+[debug] [2026-12-02T04:53:27.674Z] Time:          Wed Dec 02 2026 09:53:27 GMT+0500 (Узбекистан, стандартное время)
+[debug] [2026-12-02T04:53:27.675Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-02T04:53:34.411Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T04:53:34.413Z] > authorizing via signed-in user (islom28072009@gmail.com)
+[debug] [2026-12-02T04:53:34.413Z] [iam] checking project bilim-oquv-sayti for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-12-02T04:53:34.419Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:53:34.420Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:53:34.425Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions [none]
+[debug] [2026-12-02T04:53:34.425Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions  x-goog-user-project=bilim-oquv-sayti
+[debug] [2026-12-02T04:53:34.426Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-12-02T04:53:35.658Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions 200
+[debug] [2026-12-02T04:53:35.658Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'bilim-oquv-sayti'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-02T04:53:35.667Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:53:35.668Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:53:35.669Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com [none]
+[debug] [2026-12-02T04:53:35.669Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com  x-goog-user-project=bilim-oquv-sayti
+[debug] [2026-12-02T04:53:36.990Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com 200
+[debug] [2026-12-02T04:53:36.990Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com [omitted]
+[info] +  firestore: required API firestore.googleapis.com is enabled 
+[debug] [2026-12-02T04:53:37.087Z] Error: EPERM: operation not permitted, open 'C:\Users\HP\.config\configstore\firebase-tools.json.646458545'
+    at Object.openSync (node:fs:574:18)
+    at Function.writeFileSync [as sync] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\write-file-atomic\index.js:205:13)
+    at set all [as all] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:61:20)
+    at Configstore.set (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:91:12)
+    at cacheEnabledAPI (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:142:31)
+    at check (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:39:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ensure (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:111:23)
+    at async default_1 (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\firestore\prepare.js:93:5)
+    at async chain (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\index.js:119:9)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-12-02T04:53:37.454Z] Error: EPERM: operation not permitted, open 'C:\Users\HP\.config\configstore\firebase-tools.json.2894146367'
+    at Object.openSync (node:fs:574:18)
+    at Function.writeFileSync [as sync] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\write-file-atomic\index.js:205:13)
+    at set all [as all] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:61:20)
+    at Configstore.delete (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:101:12)
+    at process.<anonymous> (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\cli.js:95:45)
+    at process.emit (node:events:536:35)
+    at process.exit (node:internal/process/per_thread:184:15)
+    at Timeout._onTimeout (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\errorOut.js:20:17)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-12-02T04:54:41.508Z] ----------------------------------------------------------------------
+[debug] [2026-12-02T04:54:41.522Z] Command:       C:\Users\HP\OneDrive\Desktop\proyekt2\.node20\node-v20.19.5-win-x64\node.exe C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only firestore:rules --project bilim-oquv-sayti
+[debug] [2026-12-02T04:54:41.523Z] CLI Version:   15.35.0
+[debug] [2026-12-02T04:54:41.524Z] Platform:      win32
+[debug] [2026-12-02T04:54:41.524Z] Node Version:  v20.19.5
+[debug] [2026-12-02T04:54:41.525Z] Detected Agent: github_copilot_vscode_agent
+[debug] [2026-12-02T04:54:41.525Z] Time:          Wed Dec 02 2026 09:54:41 GMT+0500 (Узбекистан, стандартное время)
+[debug] [2026-12-02T04:54:41.526Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-02T04:54:50.668Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T04:54:50.671Z] > authorizing via signed-in user (islom28072009@gmail.com)
+[debug] [2026-12-02T04:54:50.672Z] [iam] checking project bilim-oquv-sayti for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]
+[debug] [2026-12-02T04:54:50.676Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:54:50.676Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:54:50.682Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions [none]
+[debug] [2026-12-02T04:54:50.682Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions  x-goog-user-project=bilim-oquv-sayti
+[debug] [2026-12-02T04:54:50.683Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[debug] [2026-12-02T04:54:51.883Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions 200
+[debug] [2026-12-02T04:54:51.884Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/bilim-oquv-sayti:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'bilim-oquv-sayti'...
+[info] 
+[info] i  deploying firestore 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-02T04:54:51.892Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:54:51.892Z] Checked if tokens are valid: true, expires at: 1796190278342
+[debug] [2026-12-02T04:54:51.893Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com [none]
+[debug] [2026-12-02T04:54:51.893Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com  x-goog-user-project=bilim-oquv-sayti
+[debug] [2026-12-02T04:54:53.084Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com 200
+[debug] [2026-12-02T04:54:53.084Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/bilim-oquv-sayti/services/firestore.googleapis.com [omitted]
+[info] +  firestore: required API firestore.googleapis.com is enabled 
+[debug] [2026-12-02T04:54:53.124Z] Error: EPERM: operation not permitted, open 'C:\Users\HP\.config\configstore\firebase-tools.json.4195613518'
+    at Object.openSync (node:fs:574:18)
+    at Function.writeFileSync [as sync] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\write-file-atomic\index.js:205:13)
+    at set all [as all] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:61:20)
+    at Configstore.set (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:91:12)
+    at cacheEnabledAPI (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:142:31)
+    at check (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:39:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async ensure (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\ensureApiEnabled.js:111:23)
+    at async default_1 (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\firestore\prepare.js:93:5)
+    at async chain (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\deploy\index.js:119:9)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-12-02T04:54:53.492Z] Error: EPERM: operation not permitted, open 'C:\Users\HP\.config\configstore\firebase-tools.json.3929970136'
+    at Object.openSync (node:fs:574:18)
+    at Function.writeFileSync [as sync] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\write-file-atomic\index.js:205:13)
+    at set all [as all] (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:61:20)
+    at Configstore.delete (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\configstore\index.js:101:12)
+    at process.<anonymous> (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\cli.js:95:45)
+    at process.emit (node:events:536:35)
+    at process.exit (node:internal/process/per_thread:184:15)
+    at Timeout._onTimeout (C:\Users\HP\AppData\Roaming\npm\node_modules\firebase-tools\lib\errorOut.js:20:17)
+    at listOnTimeout (node:internal/timers:581:17)
+    at process.processTimers (node:internal/timers:519:7)
+[error] 
+[error] Error: An unexpected error has occurred.

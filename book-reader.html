@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Kitob o‘quvchi — Bilim</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261109-10">
+  <script src="theme.js" defer></script>
+  <script src="books.js?v=20261109-3" defer></script>
+  <script src="profile-data.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="firebase-sync.js" defer></script>
+  <script src="firebase-page-sync.js" defer></script>
+  <script src="study-stats.js" defer></script>
+  <script src="book-reader.js?v=20261109-2" defer></script>
+</head>
+<body class="book-reader-body">
+  <main class="book-reader-shell">
+    <header class="book-reader-topbar">
+      <a class="quiz-page-brand" href="index.html#kitoblar"><span class="brand-mark" aria-hidden="true">b.</span> bilim<span class="brand-dot">.</span></a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Tungi rejimni yoqish" title="Tungi rejimni yoqish">
+        <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z" />
+        </svg>
+        <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      </button>
+    </header>
+    <a class="book-reader-back" href="index.html#kitoblar">← Kitoblar ro‘yxatiga qaytish</a>
+    <p class="page-cloud-status" id="page-cloud-status" role="status">Google hisobi ulanmagan. Mahalliy saqlash ishlayapti.</p>
+    <article class="book-reader-card">
+      <header class="book-reader-heading">
+        <img class="book-reader-cover" id="book-reader-cover" alt="" hidden>
+        <div>
+          <p class="eyebrow">MUTOLAA VAQTI</p>
+          <h1 id="book-reader-title">Kitob yuklanmoqda...</h1>
+          <p class="book-reader-author" id="book-reader-author"></p>
+          <a class="book-reader-source" id="book-reader-source" target="_blank" rel="noopener noreferrer" hidden>Asl matn manbasi ↗</a>
+        </div>
+        <div class="book-reader-controls" aria-label="Matn o‘lchami">
+          <button type="button" id="font-decrease" aria-label="Matnni kichraytirish">A−</button>
+          <button type="button" id="font-increase" aria-label="Matnni kattalashtirish">A+</button>
+        </div>
+      </header>
+      <p class="book-reader-error" id="book-reader-error" role="alert" hidden></p>
+      <div class="book-reader-progress">
+        <div class="book-reader-progress-heading">
+          <span id="book-reader-progress-label">O‘qish jarayoni: 0%</span>
+          <button type="button" id="book-reader-restart" hidden>Boshidan boshlash</button>
+        </div>
+        <div class="book-reader-progress-track" id="book-reader-progress" role="progressbar" aria-label="Kitobni o‘qish jarayoni" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="book-reader-progress-value"></span>
+        </div>
+      </div>
+      <section class="book-reader-tools" aria-label="Mutolaa qaydlari va xatcho‘plar">
+        <div class="reader-tool">
+          <div class="reader-tool-heading">
+            <h2>Xatcho‘plar</h2>
+            <button type="button" class="reader-tool-primary" id="bookmark-add">Shu joyni belgilash</button>
+          </div>
+          <ul class="reader-bookmark-list" id="bookmark-list"></ul>
+          <p class="reader-tool-empty" id="bookmark-empty">Muhim joylarni xatcho‘p bilan saqlab qo‘ying.</p>
+        </div>
+        <form class="reader-tool reader-notes-form" id="reader-notes-form">
+          <label for="reader-notes"><span class="reader-tool-title">O‘qish qaydlari</span><span class="reader-tool-hint">Fikrlaringiz va eslab qolmoqchi bo‘lganlaringiz</span></label>
+          <textarea id="reader-notes" maxlength="3000" rows="4" placeholder="Bu kitobdan nimalarni o‘rgandingiz?"></textarea>
+          <div class="reader-notes-footer">
+            <span id="reader-notes-status" role="status" aria-live="polite"></span>
+            <button type="submit" class="reader-tool-primary">Qaydni saqlash</button>
+          </div>
+        </form>
+      </section>
+      <div class="book-reader-text" id="book-reader-text" aria-live="polite"></div>
+    </article>
+  </main>
+</body>
+</html>

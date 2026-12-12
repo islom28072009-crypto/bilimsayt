@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101127" />
+    <meta
+      name="description"
+      content="O‘qishni rejalashtiring, yangi bilimlarni kashf eting va maqsadlaringizga har kuni yaqinlashing."
+    />
+    <title>Bilim — o‘qish uchun qulay makon</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=20261111-9" /> 
+    <script src="theme.js" defer></script>
+    <script src="intro.js?v=20261111-2" defer></script>
+    <script src="quiz-bank.js?v=20261109-5" defer></script>
+    <script src="extended-quiz-bank.js?v=20261109-6" defer></script>
+    <script src="books.js?v=20261109-3" defer></script>
+    <script src="profile-data.js" defer></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"
+      defer
+    ></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"
+      defer
+    ></script>
+    <script
+      src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"
+      defer
+    ></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="firebase-sync.js" defer></script>
+    <script src="study-stats.js" defer></script>
+    <script src="app.js?v=20261111-3" defer></script>
+    <script src="chat.js" defer></script>
+  </head>
+  <body>
+    <div
+      class="site-intro"
+      id="site-intro"
+      role="status"
+      aria-label="Bilim sayti ochilmoqda"
+    >
+      <div class="site-intro-content">
+        <div class="site-intro-brand">
+          <span class="brand-mark site-intro-mark" aria-hidden="true">b.</span>
+          <span class="site-intro-word">bilim<span>.</span></span>
+        </div>
+        <span class="site-intro-progress" aria-hidden="true"
+          ><span></span
+        ></span>
+        <span class="site-intro-caption">Bilim ol. Kelajagingni yarat.</span>
+      </div>
+    </div>
+    <div class="app-shell">
+      <button
+        class="sidebar-backdrop"
+        id="sidebar-backdrop"
+        type="button"
+        aria-label="Menyuni yopish"
+        hidden
+      ></button>
+      <aside
+        class="sidebar"
+        id="sidebar"
+        aria-label="Asosiy menyu"
+        aria-hidden="true"
+        inert
+      >
+        <a class="brand" href="#" aria-label="Bilim bosh sahifasi">
+          <span class="brand-mark" aria-hidden="true">b.</span>
+          <span>bilim<span class="brand-dot">.</span></span>
+        </a>
+        <p class="menu-label">MENYU</p>
+        <nav class="main-nav">
+          <a class="nav-link active" href="#bosh-sahifa"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-6h6v6"/></svg></span>Bosh sahifa</a
+          >
+          <a class="nav-link" href="#fanlar"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Fanlar</a
+          >
+          <a class="nav-link" href="#maktab-darsliklari"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2v4.3c3.3 2.4 6.7 2.4 10 0v-4.3M21 9v6"/></svg></span>Maktab darsliklari</a
+          >
+          <a class="nav-link" href="#foydali-testlar"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5a3 3 0 0 1 6 0M8.5 12l2.2 2.2 4.8-5M8.5 17h7"/></svg></span>Foydali
+            testlar</a
+          >
+          <a class="nav-link" href="#kitoblar"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14m0-14C9.7 5.2 6.4 4.7 3 5.5v14c3.4-.8 6.7-.3 9 1.5m0-14c2.3-1.8 5.6-2.3 9-1.5v14c-3.4-.8-6.7-.3-9 1.5"/><path d="M7 9h2M15 9h2"/></svg></span>Kitoblar</a
+          >
+          <a class="nav-link" href="#reja"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17m-12 5 2.2 2.2 4.8-5"/></svg></span>O‘qish rejam</a
+          >
+          <a class="nav-link" href="#diqqat"
+            ><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8.5"/><path d="M9 2.5h6M12 4.5v2M12 9v4l3 2"/></svg></span>Diqqat vaqti</a
+          >
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✦</span>
+          <p class="note-title">Kichik qadamlar</p>
+          <p>Har kuni ozgina o‘rganish katta natijalarga olib keladi.</p>
+          <span class="note-decoration" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="sidebar-footer">
+          <button
+            class="profile-trigger sidebar-profile-trigger"
+            type="button"
+            aria-label="Profilni ro‘yxatdan o‘tkazish"
+          >
+            <span class="avatar avatar-small"
+              ><img class="profile-avatar-image" alt="" hidden /><span
+                class="avatar-initial"
+                >O</span
+              ></span
+            >
+            <span class="sidebar-profile-copy"
+              ><strong class="profile-name">O‘quvchi</strong
+              ><small class="profile-caption">Bilim izlovchi</small></span
+            >
+            <span class="footer-menu" aria-hidden="true">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="bosh-sahifa">
+        <header class="topbar">
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Menyuni ochish"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+          <a class="desktop-brand" href="#bosh-sahifa" aria-label="Bilim bosh sahifasi">
+            <span class="brand-mark" aria-hidden="true">b.</span>
+            <span>bilim<span class="brand-dot">.</span></span>
+          </a>
+          <nav class="desktop-nav" aria-label="Asosiy bo‘limlar">
+            <a class="nav-link active" href="#bosh-sahifa">Bosh sahifa</a>
+            <a class="nav-link" href="#fanlar">Fanlar</a>
+            <a class="nav-link" href="#maktab-darsliklari">Darsliklar</a>
+          <a class="nav-link" href="#foydali-testlar">Testlar</a>
+            <a class="nav-link" href="#kitoblar">Kitoblar</a>
+            </nav>
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">b.</span> bilim<span
+              class="brand-dot"
+              >.</span
+            >
+          </div>
+          <div class="search-container">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Fan yoki mavzu qidiring..."
+                aria-label="Fan yoki mavzu qidiring"
+                aria-controls="search-results"
+                aria-expanded="false"
+                aria-autocomplete="list"
+                role="combobox"
+              />
+            </label>
+            <div
+              class="search-results"
+              id="search-results"
+              role="listbox"
+              aria-label="Qidiruv natijalari"
+              hidden
+            ></div>
+          </div>
+          <a class="header-cta" href="#fanlar">O‘rganishni boshlash <span aria-hidden="true">↗</span></a>
+          <div class="topbar-right">
+            <span class="today-date" id="today-date"></span>
+            <button
+              class="icon-button theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-label="Tungi rejimni yoqish"
+              title="Tungi rejimni yoqish"
+            >
+              <svg
+                class="theme-icon theme-icon-moon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"
+                />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-sun"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                />
+              </svg>
+            </button>
+            <button
+              class="profile-trigger topbar-profile-trigger"
+              type="button"
+              aria-label="Profilni ro‘yxatdan o‘tkazish"
+            >
+              <span class="avatar"
+                ><img class="profile-avatar-image" alt="" hidden /><span
+                  class="avatar-initial"
+                  >O</span
+                ></span
+              >
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">
+                BILIM SARI BUGUNGI QADAM <span class="eyebrow-star">✳</span>
+              </p>
+              <h1>
+                Salom, bilim izlovchi!
+                <span class="wave" aria-hidden="true">✌</span>
+              </h1>
+              <p class="welcome-copy">
+                Bugun o‘zing uchun yangi nimadir o‘rganishga tayyormisan?
+              </p>
+            </div>
+            <button
+              class="streak-card"
+              type="button"
+              aria-label="Ketma-ket o‘qish kunlari"
+            >
+              <span class="streak-flame" aria-hidden="true">✦</span>
+              <span
+                ><strong id="streak-value">0 kun</strong
+                ><small id="streak-caption"
+                  >bugun o‘qishni boshlang</small
+                ></span
+              >
+              <span class="streak-arrow" aria-hidden="true">↗</span>
+            </button>
+          </section>
+
+          <section class="hero-card" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <span class="hero-tag"
+                ><span aria-hidden="true">✦</span> YANGI BILIMLAR OLAMI</span
+              >
+              <h2 id="hero-title">
+                Bilim ol.<br /><span>Kelajagingni yarat.</span>
+              </h2>
+              <p>Fanlarni o‘rgan, bilimingni sinab ko‘r va darsliklarni bir joydan top.</p>
+              <div class="hero-actions">
+                <a class="hero-button" href="#fanlar">O‘rganishni boshlash <span aria-hidden="true">↗</span></a>
+                <a class="hero-button-secondary" href="#maktab-darsliklari">Darsliklarni ko‘rish</a>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <svg class="hero-illustration" viewBox="0 0 620 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="hero-glow"><stop stop-color="#F5B9FF" stop-opacity=".76"/><stop offset=".48" stop-color="#8B74FF" stop-opacity=".22"/><stop offset="1" stop-color="#6A5BFF" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="hero-ring" x1="152" y1="90" x2="450" y2="335" gradientUnits="userSpaceOnUse"><stop stop-color="#F7C4FF"/><stop offset=".38" stop-color="#84D8FF"/><stop offset=".72" stop-color="#9678FF"/><stop offset="1" stop-color="#FFC977"/></linearGradient>
+                  <linearGradient id="hero-left-page" x1="135" y1="267" x2="304" y2="379" gradientUnits="userSpaceOnUse"><stop stop-color="#85D9FF" stop-opacity=".96"/><stop offset="1" stop-color="#8972FF" stop-opacity=".7"/></linearGradient>
+                  <linearGradient id="hero-right-page" x1="306" y1="283" x2="493" y2="362" gradientUnits="userSpaceOnUse"><stop stop-color="#D8B2FF" stop-opacity=".91"/><stop offset="1" stop-color="#FFBE9B" stop-opacity=".73"/></linearGradient>
+                  <filter id="hero-soft-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+                  <filter id="hero-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#060719" flood-opacity=".52"/></filter>
+                </defs>
+                <ellipse cx="315" cy="223" rx="220" ry="194" fill="url(#hero-glow)" filter="url(#hero-soft-glow)"/>
+                <ellipse cx="311" cy="221" rx="196" ry="161" stroke="url(#hero-ring)" stroke-opacity=".45" stroke-width="1.5" transform="rotate(-17 311 221)"/>
+                <ellipse cx="311" cy="221" rx="162" ry="198" stroke="url(#hero-ring)" stroke-opacity=".28" stroke-width="1.5" transform="rotate(21 311 221)"/>
+                <path d="M175 299V226C175 149 236 89 312 89C388 89 449 149 449 226V299" stroke="url(#hero-ring)" stroke-width="13" stroke-linecap="round" filter="url(#hero-shadow)"/>
+                <path d="M188 298V226C188 157 243 102 312 102C381 102 436 157 436 226V298" stroke="#F8E9FF" stroke-opacity=".44" stroke-width="2"/>
+                <ellipse cx="311" cy="373" rx="224" ry="29" fill="#9A78FF" fill-opacity=".18" filter="url(#hero-soft-glow)"/>
+                <g filter="url(#hero-shadow)">
+                  <path d="M112 278C175 254 244 265 305 307V383C245 344 176 337 112 360V278Z" fill="url(#hero-left-page)" fill-opacity=".88" stroke="#E9E2FF" stroke-opacity=".76" stroke-width="2"/>
+                  <path d="M307 307C368 265 437 254 500 278V360C436 337 368 344 307 383V307Z" fill="url(#hero-right-page)" fill-opacity=".82" stroke="#FFF0E4" stroke-opacity=".74" stroke-width="2"/>
+                  <path d="M307 307V383" stroke="#FFF8FF" stroke-opacity=".78" stroke-width="3"/>
+                  <path d="M143 296C195 280 244 292 279 313M143 316C193 303 235 312 275 332M143 337C193 324 235 334 275 353" stroke="#F6F4FF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M337 313C377 292 425 280 469 296M338 332C382 312 428 303 469 316M338 353C381 334 427 324 469 337" stroke="#FFF9F3" stroke-opacity=".52" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g class="hero-float hero-float-one" transform="rotate(-13 135 158)" filter="url(#hero-shadow)">
+                  <rect x="93" y="119" width="84" height="78" rx="19" fill="#27244D" fill-opacity=".88" stroke="#C3B7FF" stroke-opacity=".8" stroke-width="2"/>
+                  <rect x="101" y="127" width="68" height="62" rx="14" fill="#9C7CFF" fill-opacity=".2"/>
+                  <text x="135" y="167" text-anchor="middle" fill="#F7F2FF" font-family="Arial,sans-serif" font-size="28" font-weight="700">Aa</text>
+                </g>
+                <g class="hero-float hero-float-two" transform="rotate(11 474 165)" filter="url(#hero-shadow)">
+                  <rect x="433" y="127" width="81" height="76" rx="18" fill="#242344" fill-opacity=".88" stroke="#91DFFF" stroke-opacity=".8" stroke-width="2"/>
+                  <rect x="441" y="135" width="65" height="60" rx="13" fill="#49CFFF" fill-opacity=".2"/>
+                  <text x="474" y="174" text-anchor="middle" fill="#DDF8FF" font-family="Arial,sans-serif" font-size="29" font-weight="700">∑</text>
+                </g>
+                <g class="hero-float hero-float-three" transform="rotate(-8 506 280)">
+                  <rect x="475" y="251" width="62" height="58" rx="15" fill="#3A2757" fill-opacity=".85" stroke="#EABEFF" stroke-opacity=".78" stroke-width="1.5"/>
+                  <text x="506" y="287" text-anchor="middle" fill="#FFE1BA" font-family="Arial,sans-serif" font-size="18" font-weight="700">1+1</text>
+                </g>
+                <circle cx="204" cy="83" r="8" fill="#FFD28B"/><circle cx="204" cy="83" r="17" stroke="#FFD28B" stroke-opacity=".3"/>
+                <circle cx="417" cy="88" r="5" fill="#9DEBFF"/><circle cx="92" cy="250" r="5" fill="#E4B8FF"/>
+                <path d="m380 65 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#FFD28B"/>
+              </svg>
+              <span class="hero-badge hero-badge-top"><strong>41</strong><small>PDF darslik</small></span>
+              <span class="hero-badge hero-badge-bottom"><span class="hero-badge-dot"></span> Bilim sari birga</span>
+            </div>
+            <span class="hero-decoration" aria-hidden="true">✳</span>
+          </section>
+
+          <section class="stats-grid" aria-label="O‘qish ko‘rsatkichlari">
+            <article class="stat-card">
+              <span class="stat-icon mint" aria-hidden="true">◷</span>
+              <div>
+                <p>O‘qish vaqti</p>
+                <strong id="study-time-value">0 <small>daq</small></strong
+                ><span class="stat-caption" id="study-time-caption"
+                  >Bu hafta, diqqat taymeri</span
+                >
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon lavender" aria-hidden="true">▤</span>
+              <div>
+                <p>O‘rganilgan fan</p>
+                <strong id="learned-topics-value">0 <small>ta</small></strong
+                ><span class="stat-caption">Testi yakunlangan, bu hafta</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon peach" aria-hidden="true">✧</span>
+              <div>
+                <p>Haftalik maqsad</p>
+                <strong id="weekly-goal-value">0<small>%</small></strong
+                ><span
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Haftalik o‘qish maqsadi"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  ><span id="weekly-goal-progress"></span></span
+                ><span class="stat-caption" id="weekly-goal-caption"
+                  >0 / 5 soat</span
+                >
+              </div>
+            </article>
+          </section>
+
+          <div class="content-grid">
+            <section class="panel subjects-panel" id="fanlar">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">BILIMLAR OLAMI</p>
+                  <h2>O‘rganishni davom ettir</h2>
+                </div>
+                <button
+                  class="text-link subjects-toggle"
+                  id="subjects-toggle"
+                  type="button"
+                  aria-controls="subject-grid"
+                  aria-expanded="false"
+                >
+                  Barcha fanlar <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="audience-filters" id="subject-audience-filter" role="group" aria-label="Fanlarni kimlar uchun ko‘rsatish">
+                <span class="audience-filter-label">Kimlar uchun?</span>
+                <button class="audience-filter-button" type="button" data-audience="all" aria-pressed="true">Hammasi</button>
+                <button class="audience-filter-button" type="button" data-audience="school" aria-pressed="false">Maktab</button>
+                <button class="audience-filter-button" type="button" data-audience="student" aria-pressed="false">Talaba</button>
+                <button class="audience-filter-button" type="button" data-audience="applicant" aria-pressed="false">Abituriyent</button>
+              </div>
+              <div class="subject-grid" id="subject-grid"></div>
+              <p class="empty-search" id="empty-search" hidden>
+                Bu qidiruvga mos fan topilmadi. Boshqa so‘z bilan urinib ko‘r.
+              </p>
+              <section
+                class="quiz-panel"
+                id="quiz-panel"
+                aria-live="polite"
+                hidden
+              >
+                <div class="quiz-heading">
+                  <div>
+                    <p class="eyebrow">BILIMINGNI SINAB KO‘R</p>
+                    <h3 id="quiz-title" tabindex="-1">Oson test</h3>
+                  </div>
+                  <button
+                    class="quiz-close"
+                    id="quiz-close"
+                    type="button"
+                    aria-label="Testni yopish"
+                  >
+                    ×
+                  </button>
+                </div>
+                <div id="quiz-content"></div>
+              </section>
+            </section>
+
+            <section class="panel plan-panel" id="reja">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">KUNLIK TARTIB</p>
+                  <h2>Bugungi rejam</h2>
+                </div>
+                <span class="plan-count" id="plan-count">0 / 3</span>
+              </div>
+              <div class="task-list" id="task-list">
+                <label class="task-item"
+                  ><input type="checkbox" class="task-checkbox" /><span
+                    class="custom-check"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="task-text"
+                    ><strong>Algebra: tenglamalar</strong
+                    ><small>Matematika · 25 daqiqa</small></span
+                  ><span class="task-time">09:00</span></label
+                >
+                <label class="task-item"
+                  ><input type="checkbox" class="task-checkbox" /><span
+                    class="custom-check"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="task-text"
+                    ><strong>10 ta yangi so‘z</strong
+                    ><small>Ingliz tili · 15 daqiqa</small></span
+                  ><span class="task-time">11:30</span></label
+                >
+                <label class="task-item"
+                  ><input type="checkbox" class="task-checkbox" /><span
+                    class="custom-check"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="task-text"
+                    ><strong>Fotosintez mavzusini o‘qish</strong
+                    ><small>Tabiiy fanlar · 20 daqiqa</small></span
+                  ><span class="task-time">16:00</span></label
+                >
+              </div>
+              <form class="add-task-form" id="add-task-form">
+                <input
+                  id="new-task"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Yangi vazifa qo‘sh..."
+                  aria-label="Yangi vazifa nomi"
+                  required
+                />
+                <button type="submit" aria-label="Vazifa qo‘shish">+</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="panel school-textbooks-panel" id="maktab-darsliklari" aria-labelledby="school-textbooks-title">
+            <div class="section-heading library-heading">
+              <div>
+                <p class="eyebrow">1–2-SINF UCHUN</p>
+                <h2 id="school-textbooks-title">Maktab darsliklari</h2>
+              </div>
+              <span class="library-count" id="textbook-count" aria-live="polite">41 ta PDF</span>
+            </div>
+            <div class="audience-filters textbook-filters" id="textbook-grade-filter" role="group" aria-label="Sinf bo‘yicha darsliklarni filtrlash">
+              <span class="audience-filter-label">Sinf:</span>
+              <button class="audience-filter-button" type="button" data-textbook-grade="all" aria-pressed="true">Barchasi</button>
+              <button class="audience-filter-button" type="button" data-textbook-grade="1" aria-pressed="false">1-sinf</button>
+              <button class="audience-filter-button" type="button" data-textbook-grade="2" aria-pressed="false">2-sinf</button>
+            </div>
+            <p class="textbook-intro">Darslikni tanlang — PDF yangi oynada ochiladi.</p>
+            <div class="textbook-grid" role="group" aria-label="1- va 2-sinf PDF darsliklari">
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Alifbe.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Alifbe</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Fransuz%20tili.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Fransuz tili</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Informatika%20va%20AT.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Informatika va AT</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Ingliz%20tili.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Ingliz tili</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Matematika%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Matematika%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Matematika%20%283-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">3-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Matematika%20%284-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">4-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Musiqiy%20savodxonlik.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Musiqiy savodxonlik</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Nemis%20tili.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Nemis tili</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Odobnoma.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Odobnoma</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Ona%20tili%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Ona tili</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Ona%20tili%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Ona tili</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20O%E2%80%98qish%20savodxonligi%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20O%E2%80%98qish%20savodxonligi%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="1" href="1-sinf%20pdf/1-sinf%201-Sinf%20Yozuv%20daftari.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">1-SINF</span><strong class="textbook-title">Yozuv daftari</strong><span class="textbook-part">Mashq daftari</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Fransuz%20tili%20%28daftar%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Fransuz tili</strong><span class="textbook-part">Mashq daftari</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Informatika%20va%20AT.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Informatika va AT</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Ingliz%20tili%20%28daftar%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Ingliz tili</strong><span class="textbook-part">Mashq daftari</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Ingliz%20tili.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Ingliz tili</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Matematika%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Matematika%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Matematika%20%283-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">3-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Matematika%20%284-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Matematika</strong><span class="textbook-part">4-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Musiqiy%20savodxonlik.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Musiqiy savodxonlik</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Odobnoma.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Odobnoma</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Ona%20tili%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Ona tili</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Ona%20tili%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Ona tili</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Ona%20tili%20%283-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Ona tili</strong><span class="textbook-part">3-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Ona%20tili%20%284-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Ona tili</strong><span class="textbook-part">4-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20O%E2%80%98qish%20savodxonligi%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20O%E2%80%98qish%20savodxonligi%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20O%E2%80%98qish%20savodxonligi%20%283-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">3-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20O%E2%80%98qish%20savodxonligi%20%284-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">4-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20O%E2%80%98qish%20savodxonligi%20%28mashq%20daftari%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">O‘qish savodxonligi</strong><span class="textbook-part">Mashq daftari</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Texnologiya.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Texnologiya</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Tasviriy%20san%E2%80%99at.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Tasviriy san’at</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Tarbiya.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Tarbiya</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Tabiiy%20fanlar%20%281-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Tabiiy fanlar</strong><span class="textbook-part">1-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Tabiiy%20fanlar%20%282-qism%29.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Tabiiy fanlar</strong><span class="textbook-part">2-qism</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+              <a class="textbook-card" data-grade="2" href="2-sinf%20pdf/2-sinf%202-Sinf%20Rus%20tili.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="textbook-icon" aria-hidden="true">PDF</span>
+                <span class="textbook-card-copy"><span class="textbook-grade">2-SINF</span><strong class="textbook-title">Rus tili</strong><span class="textbook-part">Darslik</span></span>
+                <span class="textbook-open" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="panel skill-tests-panel" id="foydali-testlar">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">O‘ZINGNI SINAB KO‘R</p>
+                <h2>Foydali testlar</h2>
+              </div>
+            </div>
+            <div class="audience-filters" id="skill-test-audience-filter" role="group" aria-label="Testlarni kimlar uchun ko‘rsatish">
+              <span class="audience-filter-label">Kimlar uchun?</span>
+              <button class="audience-filter-button" type="button" data-audience="all" aria-pressed="true">Hammasi</button>
+              <button class="audience-filter-button" type="button" data-audience="school" aria-pressed="false">Maktab</button>
+              <button class="audience-filter-button" type="button" data-audience="student" aria-pressed="false">Talaba</button>
+              <button class="audience-filter-button" type="button" data-audience="applicant" aria-pressed="false">Abituriyent</button>
+            </div>
+            <div class="skill-test-grid" id="skill-test-grid">
+              <article class="skill-test-card skill-test-logic" data-audiences="school student applicant">
+                <span class="skill-test-icon" aria-hidden="true">∑</span>
+                <h3>IQ-uslubidagi mantiq</h3>
+                <p>Ketma-ketlik, mantiqiy xulosa va naqshlarni topish.</p>
+                <a class="skill-test-link" href="quiz.html?test=logic"
+                  >Testni boshlash <span aria-hidden="true">→</span></a
+                >
+              </article>
+              <article class="skill-test-card skill-test-memory" data-audiences="school student applicant">
+                <span class="skill-test-icon" aria-hidden="true">▤</span>
+                <h3>Xotira mashqi</h3>
+                <p>Raqam, rang va so‘zlar tartibini eslab qoling.</p>
+                <a class="skill-test-link" href="quiz.html?test=memory"
+                  >Mashqni boshlash <span aria-hidden="true">→</span></a
+                >
+              </article>
+              <article class="skill-test-card skill-test-focus" data-audiences="school student applicant">
+                <span class="skill-test-icon" aria-hidden="true">◉</span>
+                <h3>Diqqatni jamlash</h3>
+                <p>Belgilar va harflarni 90 soniyada diqqat bilan sanang.</p>
+                <a class="skill-test-link" href="quiz.html?test=focus"
+                  >Testni boshlash <span aria-hidden="true">→</span></a
+                >
+              </article>
+              <article class="skill-test-card skill-test-general" data-audiences="school student applicant">
+                <span class="skill-test-icon" aria-hidden="true">?</span>
+                <h3>Umumiy bilim</h3>
+                <p>Tabiat, tarix va geografiya bo‘yicha savollarga javob bering.</p>
+                <a class="skill-test-link" href="quiz.html?test=general"
+                  >Testni boshlash <span aria-hidden="true">→</span></a
+                >
+              </article>
+              <article class="skill-test-card skill-test-vocabulary" data-audiences="school student applicant">
+                <span class="skill-test-icon" aria-hidden="true">Aa</span>
+                <h3>So‘z boyligi</h3>
+                <p>O‘zbekcha ma’nodosh va zid ma’noli so‘zlarni toping.</p>
+                <a class="skill-test-link" href="quiz.html?test=vocabulary"
+                  >Mashqni boshlash <span aria-hidden="true">→</span></a
+                >
+              </article>
+              <article class="skill-test-card skill-test-reading" data-audiences="school student applicant">
+                <span class="skill-test-icon" aria-hidden="true">▤</span>
+                <h3>Matnni tushunish</h3>
+                <p>Qisqa matnni o‘qib, mazmunini tekshirib ko‘ring.</p>
+                <a class="skill-test-link" href="quiz.html?test=reading"
+                  >Testni boshlash <span aria-hidden="true">→</span></a
+                >
+              </article>
+              <article class="skill-test-card skill-test-school" data-audiences="school">
+                <span class="skill-test-icon" aria-hidden="true">M</span>
+                <h3>Maktab bilimlari</h3>
+                <p>Matematika, tabiat va ona tilidan asosiy savollar.</p>
+                <a class="skill-test-link" href="quiz.html?test=school">Testni boshlash <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="skill-test-card skill-test-student" data-audiences="student">
+                <span class="skill-test-icon" aria-hidden="true">T</span>
+                <h3>Akademik savodxonlik</h3>
+                <p>Manba tanlash, iqtibos va ilmiy fikrlashni sinang.</p>
+                <a class="skill-test-link" href="quiz.html?test=student">Testni boshlash <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="skill-test-card skill-test-applicant" data-audiences="applicant">
+                <span class="skill-test-icon" aria-hidden="true">A</span>
+                <h3>Abituriyent sinovi</h3>
+                <p>Matematika, til va tabiiy fanlardan aralash savollar.</p>
+                <a class="skill-test-link" href="quiz.html?test=applicant">Sinovni boshlash <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+            <button class="text-link skill-tests-toggle" id="skill-tests-toggle" type="button" aria-controls="skill-test-grid" aria-expanded="false" hidden>
+              Barcha testlar <span aria-hidden="true">→</span>
+            </button>
+            <p class="skill-test-empty" id="empty-skill-tests" hidden>Bu guruh uchun maxsus test hozircha yo‘q.</p>
+            <p class="skill-test-note">
+              Bu mashqlar o‘zini sinash uchun; klinik yoki tibbiy tashxis
+              o‘rnini bosmaydi.
+            </p>
+          </section>
+
+          <section class="panel library-panel" id="kitoblar">
+            <div class="section-heading library-heading">
+              <div>
+                <p class="eyebrow">MUTOLAA VAQTI</p>
+                <h2>O‘zbek adabiyotidan asarlar</h2>
+              </div>
+              <div class="library-heading-actions">
+                <span class="library-count" id="library-count"></span>
+                <button
+                  class="text-link"
+                  id="books-toggle"
+                  type="button"
+                  aria-controls="book-grid"
+                  aria-expanded="false"
+                >
+                  Barcha asarlar <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+            <div class="library-controls">
+              <label class="library-search">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  id="library-search"
+                  type="search"
+                  placeholder="Asar yoki muallif qidiring..."
+                  aria-label="Asar yoki muallif qidiring"
+                />
+              </label>
+            </div>
+            <div class="audience-filters" id="book-audience-filter" role="group" aria-label="Kitoblarni kimlar uchun ko‘rsatish">
+              <span class="audience-filter-label">Kimlar uchun?</span>
+              <button class="audience-filter-button" type="button" data-audience="all" aria-pressed="true">Hammasi</button>
+              <button class="audience-filter-button" type="button" data-audience="school" aria-pressed="false">Maktab</button>
+              <button class="audience-filter-button" type="button" data-audience="student" aria-pressed="false">Talaba</button>
+              <button class="audience-filter-button" type="button" data-audience="applicant" aria-pressed="false">Abituriyent</button>
+            </div>
+            <div
+              class="library-genres-section"
+              aria-labelledby="library-genres-title"
+            >
+              <div class="library-genres-heading">
+                <h3 id="library-genres-title">Janrlar bo‘yicha tanlang</h3>
+                <p>Har bir janrda nechta asar borligini ko‘ring.</p>
+              </div>
+              <div
+                class="library-genres"
+                id="library-genres"
+                aria-label="Kitob janrlari"
+              ></div>
+            </div>
+            <div class="book-grid" id="book-grid"></div>
+            <p class="empty-search" id="empty-books" hidden>
+              Bu qidiruvga mos asar topilmadi.
+            </p>
+          </section>
+
+
+
+          <section class="focus-card" id="diqqat">
+            <div class="focus-icon" aria-hidden="true">◷</div>
+            <div class="focus-copy">
+              <p class="eyebrow">DIQQATNI JAMLA</p>
+              <h2>Hozir o‘qishga vaqt ajrat</h2>
+              <p>25 daqiqa diqqat bilan o‘qi, keyin qisqa tanaffus qil.</p>
+            </div>
+            <div class="timer" aria-live="polite">
+              <span id="timer-display">25:00</span><small>daqiqa</small>
+            </div>
+            <div class="timer-actions">
+              <button class="timer-start" id="timer-start" type="button">
+                Boshlash <span aria-hidden="true">→</span></button
+              ><button
+                class="timer-reset"
+                id="timer-reset"
+                type="button"
+                aria-label="Taymerni qayta boshlash"
+              >
+                ↻
+              </button>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span>© 2026 Bilim</span
+            ><span
+              >Qiziqish bilan o‘rgan. <span aria-hidden="true">✦</span></span
+            >
+          </footer>
+        </div>
+      </main>
+    </div>
+    <aside class="online-chat" id="online-chat" aria-label="Onlayn yordam">
+      <button
+        class="chat-launcher"
+        id="chat-launcher"
+        type="button"
+        aria-controls="chat-panel"
+        aria-expanded="false"
+        aria-label="Chatni ochish"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-8.5A7.5 7.5 0 0 1 10.5 5h2A7.5 7.5 0 0 1 20 11.5Z"/>
+          <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>
+        </svg>
+        <span class="chat-online-dot" aria-hidden="true"></span>
+      </button>
+      <section
+        class="chat-panel"
+        id="chat-panel"
+        role="dialog"
+        aria-labelledby="chat-title"
+        aria-hidden="true"
+        hidden
+      >
+        <header class="chat-header">
+          <div class="chat-agent">
+            <span class="chat-agent-avatar" aria-hidden="true">
+              b.
+              <span class="chat-agent-status"></span>
+            </span>
+            <div>
+              <h2 id="chat-title">Bilim yordamchisi</h2>
+              <p><span aria-hidden="true"></span> Onlayn</p>
+            </div>
+          </div>
+          <button class="chat-close" id="chat-close" type="button" aria-label="Chatni yopish">×</button>
+        </header>
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+          <div class="chat-day">Bugun</div>
+        </div>
+        <div class="chat-quick-replies" id="chat-quick-replies" aria-label="Tez savollar">
+          <button type="button" data-chat-question="Qanday test topshiraman?">Test qilish</button>
+          <button type="button" data-chat-question="Qanday reja tuzaman?">Reja tuzish</button>
+          <button type="button" data-chat-question="Diqqat taymeri qanday ishlaydi?">Diqqat taymeri</button>
+        </div>
+        <form class="chat-compose" id="chat-compose">
+          <label class="chat-input-wrap" for="chat-input">
+            <span class="chat-input-label">Xabar yozing</span>
+            <input
+              id="chat-input"
+              name="message"
+              type="text"
+              maxlength="300"
+              autocomplete="off"
+              placeholder="Savolingizni yozing..."
+            />
+          </label>
+          <button class="chat-send" type="submit" aria-label="Xabar yuborish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+    </aside>
+    <dialog
+      class="profile-dialog"
+      id="profile-dialog"
+      aria-labelledby="profile-title"
+    >
+      <form class="profile-form" id="profile-form">
+        <div class="profile-dialog-heading">
+          <div>
+            <p class="eyebrow">SHAXSIY MA’LUMOTLAR</p>
+            <h2 id="profile-title">Ro‘yxatdan o‘tish</h2>
+          </div>
+          <button
+            class="profile-dialog-close"
+            id="profile-close"
+            type="button"
+            aria-label="Oynani yopish"
+          >
+            ×
+          </button>
+        </div>
+        <div class="cloud-account">
+          <button class="cloud-sign-in" id="cloud-sign-in" type="button">
+            Google bilan sinxronlashni yoqish
+          </button>
+          <p class="cloud-sync-status" id="cloud-sync-status" role="status">
+            O‘qish ma’lumotlarini boshqa qurilmada ham ishlatish uchun Google
+            hisobingizni ulang.
+          </p>
+        </div>
+        <section
+          class="profile-account-panel"
+          id="profile-account-panel"
+          hidden
+          aria-label="Profil amallari"
+        >
+          <p class="profile-account-summary" id="profile-account-summary"></p>
+          <button
+            class="profile-edit-open"
+            id="profile-edit-open"
+            type="button"
+          >
+            Profilni tahrirlash
+          </button>
+          <button
+            class="profile-logout"
+            id="profile-account-logout"
+            type="button"
+          >
+            Chiqish
+          </button>
+        </section>
+        <div class="profile-edit-fields" id="profile-edit-fields">
+          <div class="saved-profile-entry" id="saved-profile-entry" hidden>
+            <label class="profile-field" for="saved-profile-select"
+              >Saqlangan profildan foydalanish
+              <select id="saved-profile-select"></select>
+            </label>
+            <button
+              class="saved-profile-login"
+              id="saved-profile-login"
+              type="button"
+            >
+              Kirish
+            </button>
+          </div>
+          <label class="profile-photo-picker">
+            <span class="profile-photo-preview" aria-hidden="true"
+              ><img id="profile-photo-preview" alt="" hidden /><span
+                id="profile-photo-initial"
+                >O</span
+              ></span
+            >
+            <span class="profile-photo-copy"
+              ><strong>Profil rasmini tanlang</strong
+              ><small>PNG, JPG yoki WebP · 1,5 MB gacha</small></span
+            >
+            <input
+              id="profile-photo"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+            />
+          </label>
+          <p class="profile-error" id="profile-error" role="alert" hidden></p>
+          <label class="profile-field"
+            >Ism
+            <input
+              id="profile-first-name"
+              name="given-name"
+              type="text"
+              maxlength="40"
+              autocomplete="given-name"
+              placeholder="Ismingiz"
+              required
+            />
+          </label>
+          <label class="profile-field"
+            >Familiya
+            <input
+              id="profile-last-name"
+              name="family-name"
+              type="text"
+              maxlength="50"
+              autocomplete="family-name"
+              placeholder="Familiyangiz"
+              required
+            />
+          </label>
+          <label class="profile-field"
+            >Tug‘ilgan sana
+            <input
+              id="profile-birth-date"
+              name="bday"
+              type="date"
+              autocomplete="bday"
+              min="1900-01-01"
+              required
+            />
+          </label>
+          <p class="profile-age" id="profile-age" aria-live="polite">
+            Tug‘ilgan sanani tanlang — yoshingiz shu yerda ko‘rinadi.
+          </p>
+          <div class="profile-form-actions">
+            <button
+              class="profile-logout"
+              id="profile-logout"
+              type="button"
+              hidden
+            >
+              Chiqish
+            </button>
+            <button class="profile-submit" type="submit">
+              Ro‘yxatdan o‘tish
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Bilim — test</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261109-10">
+  <script src="theme.js" defer></script>
+  <script src="quiz-bank.js?v=20261109-5" defer></script>
+  <script src="extended-quiz-bank.js?v=20261109-6" defer></script>
+  <script src="skill-test-bank.js?v=20261109-5" defer></script>
+  <script src="profile-data.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="firebase-sync.js" defer></script>
+  <script src="firebase-page-sync.js" defer></script>
+  <script src="study-stats.js" defer></script>
+  <script src="quiz-page.js?v=20261109-2" defer></script>
+</head>
+<body class="quiz-page-body">
+  <main class="quiz-page-shell">
+    <a class="quiz-page-brand" href="index.html"><span class="brand-mark" aria-hidden="true">b.</span> bilim<span class="brand-dot">.</span></a>
+    <section class="quiz-page-card" aria-labelledby="quiz-page-title">
+      <a class="quiz-back-link" href="index.html#fanlar">← Fanlarga qaytish</a>
+      <p class="page-cloud-status" id="page-cloud-status" role="status">Google hisobi ulanmagan. Mahalliy saqlash ishlayapti.</p>
+      <p class="eyebrow">BILIMINGNI SINAB KO‘R</p>
+      <h1 id="quiz-page-title">Test yuklanmoqda...</h1>
+      <p class="quiz-page-description" id="quiz-page-description"></p>
+
+      <form class="quiz-setup" id="quiz-setup">
+        <div class="quiz-page-field" id="quiz-topic-field">
+          <span class="quiz-page-field-label" id="quiz-topic-label">Mavzu</span>
+          <select id="quiz-topic" aria-labelledby="quiz-topic-label">
+            <option value="all">Barcha mavzular</option>
+          </select>
+        </div>
+        <div class="quiz-page-field" id="quiz-difficulty-field">
+          <span class="quiz-page-field-label" id="quiz-difficulty-label">Test darajasi</span>
+          <select id="quiz-difficulty" aria-labelledby="quiz-difficulty-label">
+            <option value="mixed">Aralash</option>
+            <option value="easy">Oson</option>
+            <option value="medium">O‘rta</option>
+            <option value="hard">Qiyin</option>
+          </select>
+        </div>
+        <div class="quiz-page-field" id="quiz-count-field">
+          <span class="quiz-page-field-label" id="quiz-count-label">Savollar soni</span>
+          <select id="quiz-count" aria-labelledby="quiz-count-label"></select>
+        </div>
+        <p class="quiz-available" id="quiz-available"></p>
+        <button class="profile-submit" type="submit">Testni boshlash</button>
+      </form>
+
+      <section class="quiz-session" id="quiz-session" aria-live="polite" hidden>
+        <div class="quiz-session-top">
+          <p class="quiz-progress" id="quiz-progress"></p>
+          <p class="quiz-timer" id="quiz-timer" aria-live="polite" hidden></p>
+          <button class="quiz-exit" id="quiz-exit" type="button">Testni yakunlash</button>
+        </div>
+        <p class="quiz-context" id="quiz-context" hidden></p>
+        <p class="quiz-question" id="quiz-question"></p>
+        <p class="quiz-memory-prompt" id="quiz-memory-prompt" aria-live="polite" hidden></p>
+        <div class="quiz-options" id="quiz-options" role="group" aria-label="Javob variantlari"></div>
+        <p class="quiz-feedback" id="quiz-feedback"></p>
+        <button class="quiz-next" id="quiz-next" type="button" disabled>Keyingi savol →</button>
+      </section>
+
+      <section class="quiz-page-result" id="quiz-result" aria-live="polite" hidden></section>
+    </section>
+  </main>
+</body>
+</html>
